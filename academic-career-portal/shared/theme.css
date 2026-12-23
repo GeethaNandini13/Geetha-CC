@@ -1,0 +1,326 @@
+/* ==========================================================================
+   Geetha's Digital Library — Emerald Green Crystal Glassmorphism Theme
+   Applies to Homepage, Data Science (ds/), Cloud Computing (cc/), and subpages
+   ========================================================================== */
+
+:root {
+  --emerald-950: #021a0e;
+  --emerald-900: #052e1a;
+  --emerald-800: #064e2a;
+  --emerald-700: #04783e;
+  --emerald-600: #05964e;
+  --emerald-500: #10b965;
+  --emerald-400: #34d384;
+  --emerald-300: #6ee7ab;
+  --mint-200: #a7f3ca;
+  --mint-100: #d1fae4;
+
+  /* Overriding legacy blue variables across portal, DS, and CC */
+  --primary: var(--emerald-500);
+  --primary-dark: var(--emerald-700);
+  --primary-light: var(--emerald-300);
+  --accent: #6ee7ab;
+  --bg: var(--emerald-950);
+  --bg-card: rgba(6,78,42, 0.28);
+  --surface: rgba(16,185,101, 0.12);
+  --border: rgba(110,231,171, 0.28);
+  --text: #ecfdf4;
+  --text-muted: #a7f3ca;
+  --shadow-crystal: 0 8px 32px rgba(0,0,0, 0.45), 0 0 24px rgba(16,185,101, 0.18);
+  --radius-glass: 18px;
+}
+
+/* Global emerald gradient canvas */
+html, body {
+  background: radial-gradient(circle at 18% 12%, #0a4d2c 0%, #052e1a 42%, #021a0e 100%) fixed !important;
+  color: var(--text) !important;
+  font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Ensure all app content sits cleanly above the 3D background */
+header, nav, main, section, footer, .container, .wrapper, .app, .portal-shell {
+  position: relative;
+  z-index: 2;
+}
+
+/* Glassmorphism Cards & Panels */
+.card, .panel, .module-card, .resource-card, .tool-card,
+.stat-card, .experiment-card, .glass-card, .modal-content, .sidebar {
+  background: linear-gradient(135deg, rgba(16,185,101, 0.14) 0%, rgba(4,120,62, 0.22) 100%) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  border: 1px solid rgba(110,231,171, 0.28) !important;
+  box-shadow: var(--shadow-crystal), inset 0 1px 0 rgba(255,255,255, 0.18) !important;
+  border-radius: var(--radius-glass);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s ease,
+              border-color 0.32s ease;
+}
+
+.card:hover, .module-card:hover, .resource-card:hover,
+.tool-card:hover, .experiment-card:hover, .glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(110,231,171, 0.65) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0, 0.5), 0 0 28px rgba(52,211,132, 0.35),
+              inset 0 1px 0 rgba(255,255,255, 0.28) !important;
+}
+
+/* Unified Glass Navbar */
+header, nav, .navbar, .topbar {
+  background: rgba(2,26,14, 0.68) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid rgba(110,231,171, 0.24) !important;
+}
+
+/* Buttons */
+button, .btn, a.btn, .nav-btn, .home-btn {
+  background: linear-gradient(135deg, rgba(16,185,101, 0.85), rgba(5,150,78, 0.9)) !important;
+  color: #022c17 !important;
+  font-weight: 600;
+  border: 1px solid rgba(167,243,202, 0.5) !important;
+  box-shadow: 0 4px 16px rgba(16,185,101, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+button:hover, .btn:hover, a.btn:hover, .nav-btn:hover, .home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(52,211,132, 0.5);
+  filter: brightness(1.08);
+}
+
+/* Main Identity Heading: "Geetha's Digital Library" */
+.gdl-hero-title {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  background: linear-gradient(120deg, #ecfdf4 0%, #6ee7ab 35%, #10b965 65%, #d1fae4 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(52,211,132, 0.48));
+  animation: gdlCrystalGlow 5.5s ease-in-out infinite;
+  margin: 0.4rem 0 0.75rem;
+}
+
+@keyframes gdlCrystalGlow {
+  0%, 100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 14px rgba(52,211,132, 0.38));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 28px rgba(110,231,171, 0.72));
+  }
+}
+
+/* Social Media Bar (Homepage, DS, CC, Footer) */
+.gdl-social-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 1rem auto;
+}
+
+.gdl-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(6,78,42, 0.42);
+  border: 1px solid rgba(110,231,171, 0.34);
+  color: #ecfdf4 !important;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.gdl-social-link svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.28s ease;
+}
+
+.gdl-social-link:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.gdl-social-link.github:hover {
+  border-color: #f0fcf6;
+  box-shadow: 0 0 20px rgba(240,252,246, 0.4);
+}
+
+.gdl-social-link.linkedin:hover {
+  border-color: #0ac266;
+  box-shadow: 0 0 20px rgba(10,194,102, 0.55);
+}
+
+.gdl-social-link.instagram:hover {
+  border-color: #30e189;
+  box-shadow: 0 0 20px rgba(48,225,137, 0.55);
+}
+
+.gdl-social-link:hover svg {
+  transform: scale(1.18);
+}
+
+/* ==========================================================================
+   3D Animated Emerald Crystal Background
+   ========================================================================== */
+#gdl-crystal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+  background:
+    radial-gradient(circle at 15% 85%, rgba(16,185,101, 0.22), transparent 40%),
+    radial-gradient(circle at 82% 20%, rgba(52,211,132, 0.18), transparent 42%);
+}
+
+.gdl-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.42;
+  animation: gdlOrbDrift 18s ease-in-out infinite alternate;
+}
+
+.gdl-crystal {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(209,250,228, 0.32), rgba(16,185,101, 0.12));
+  border: 1px solid rgba(167,243,202, 0.45);
+  box-shadow: 0 0 22px rgba(52,211,132, 0.28), inset 0 0 12px rgba(255,255,255, 0.18);
+  backdrop-filter: blur(4px);
+  transform-style: preserve-3d;
+  animation: gdlCrystalFloat linear infinite;
+}
+
+.gdl-crystal.diamond {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.gdl-crystal.hex {
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+}
+
+.gdl-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255, 0.45), rgba(52,211,132, 0.08) 65%, transparent);
+  border: 1px solid rgba(167,243,202, 0.35);
+  animation: gdlBubbleRise linear infinite;
+}
+
+.gdl-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6ee7ab;
+  box-shadow: 0 0 10px #34d384, 0 0 18px #10b965;
+  animation: gdlParticleFloat ease-in-out infinite alternate;
+}
+
+@keyframes gdlCrystalFloat {
+  0% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  50% { transform: translate3d(24px, -48px, 40px) rotateX(22deg) rotateY(180deg) rotateZ(12deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+@keyframes gdlBubbleRise {
+  0% { transform: translate3d(0, 105vh, 0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.55; }
+  100% { transform: translate3d(30px, -15vh, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes gdlParticleFloat {
+  0% { transform: translate3d(0, 0, 0); opacity: 0.3; }
+  100% { transform: translate3d(28px, -36px, 0); opacity: 0.95; }
+}
+
+@keyframes gdlOrbDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(45px, -30px, 0) scale(1.18); }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .gdl-hero-title, .gdl-orb, .gdl-crystal, .gdl-bubble, .gdl-particle {
+    animation: none !important;
+  }
+  .gdl-social-link, .card, button {
+    transition: none !important;
+  }
+}
+
+/* === GEETHA'S DIGITAL LIBRARY - Premium Dark Emerald Override === */
+:root {
+  --bg-main: #020a06;
+  --bg-secondary: #05160e;
+  --primary-emerald: #10b965;
+  --accent-mint: #6ee7ab;
+  --text-white: #f8fcfa;
+  --text-silver: #cbe1d5;
+  --border-emerald: rgba(16,185,101, 0.28);
+  --glass-bg: rgba(5,22,14, 0.72);
+}
+body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-white) !important;
+}
+
+
+/* ===== Emerald Crystal theme ===== */
+:root,:root[data-theme],[data-theme=dark]{color-scheme:dark;
+ --bg:#061510;--bg1:#061510;--bg2:#0A2118;--bg3:#061510;--card:#103A2B;--bg-card:#103A2B;--paper:#0A2118;
+ --tx:#F5FFF9;--text:#F5FFF9;--ink:#F5FFF9;--pri:#F5FFF9;--sec:#B8D8C8;--ink2:#B8D8C8;--mu:#B8D8C8;--text-muted:#B8D8C8;
+ --acc:#00C878;--acc2:#65F5B5;--accent:#65F5B5;--primary:#00C878;--primary-dark:#047857;--primary-light:#65F5B5;--violet:#00C878;--cyan:#65F5B5;--ice:#d8ffec;--teal:#00C878;--deep:#0A2118;
+ --bd:rgba(101,245,181,.26);--line:rgba(101,245,181,.26);--border:rgba(101,245,181,.26);--field:#0A2118;
+ --glass:rgba(16,58,43,.62);--glass2:rgba(16,58,43,.82);--glass3:rgba(16,58,43,.4);--surface:rgba(16,58,43,.62);
+ --shadow:0 16px 40px rgba(0,0,0,.45),0 0 24px rgba(0,200,120,.18);--glow:rgba(57,255,154,.4)}
+html,body{background:radial-gradient(900px 600px at 12% 0,#103A2B 0,transparent 70%),radial-gradient(800px 600px at 100% 80%,#0A2118 0,transparent 70%),#061510 fixed!important;color:#F5FFF9!important}
+body::before{content:"";position:fixed;inset:0 -200px;z-index:0;pointer-events:none;opacity:.35;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' fill='none'%3E%3Cpath d='M0 420C250 250 450 580 720 380S1050 200 1200 300' stroke='%2365F5B5' stroke-width='14' opacity='.25'/%3E%3Cpath d='M0 480C300 330 500 620 800 420S1100 280 1200 370' stroke='%2300C878' stroke-width='3'/%3E%3Cpath d='M0 360C200 180 500 500 700 300S1000 100 1200 220' stroke='%2339FF9A'/%3E%3C/svg%3E") center/cover;animation:gdlWave 18s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(220px at var(--mx,-300px) var(--my,-300px),rgba(57,255,154,.09),transparent)}
+@keyframes gdlWave{to{transform:perspective(900px) rotateX(8deg) translate3d(120px,-24px,0)}}
+.bgfx,.bgfx-3d,#theme,.btn.mode{display:none!important}
+#gdl-crystal-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:900px}
+.gdl-crystal{background:linear-gradient(135deg,rgba(245,255,249,.3),rgba(0,200,120,.12) 45%,rgba(57,255,154,.28))!important;animation-name:gdlSpin!important;animation-iteration-count:infinite;animation-timing-function:linear}
+@keyframes gdlSpin{0%{transform:translate3d(0,0,0) rotate3d(1,1,0,0)}50%{transform:translate3d(20px,-40px,80px) rotate3d(1,1,0,180deg)}100%{transform:translate3d(0,0,0) rotate3d(1,1,0,360deg)}}
+#gdl-crystal-bg::before,#gdl-crystal-bg::after{content:"";position:absolute;top:-30%;left:15%;width:12vw;height:160%;background:linear-gradient(90deg,transparent,rgba(57,255,154,.1),transparent);transform:rotate(25deg);animation:gdlBeam 14s ease-in-out infinite alternate}
+#gdl-crystal-bg::after{left:70%;animation-duration:21s}
+@keyframes gdlBeam{to{transform:translateX(18vw) rotate(18deg)}}
+.card,.panel,.glass,.idc,.idcard,.stat,.sub,.drop,.modal,.sheet,.modal-content,dialog{background:linear-gradient(135deg,rgba(101,245,181,.13),rgba(16,58,43,.72) 35%,rgba(10,33,24,.82))!important;border:1px solid rgba(101,245,181,.28)!important;border-radius:18px;color:#F5FFF9;backdrop-filter:blur(14px);box-shadow:inset 0 1px rgba(245,255,249,.18),var(--shadow)}
+.card,.stat,.sub{transition:transform .3s,box-shadow .3s}
+.card:hover,.stat:hover,.sub:hover{transform:perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-4px);border-color:#39FF9A!important;box-shadow:0 0 28px rgba(57,255,154,.28)}
+.btn:hover,button:hover{box-shadow:0 0 18px rgba(57,255,154,.45)}
+input,select,textarea{background:#0A2118!important;color:#F5FFF9!important;border:1px solid rgba(101,245,181,.35)!important;border-radius:10px}
+option{background:#0A2118}
+header.top,header .top,.nav a,.nav button{color:#F5FFF9!important}
+header.top{background:rgba(10,33,24,.82)!important;flex-wrap:wrap}
+.nav{flex-wrap:wrap}
+.nav a.on,.nav a.active,.nav button.on,.nav [aria-current]{background:rgba(0,200,120,.22)!important;box-shadow:0 0 16px rgba(57,255,154,.5),inset 0 -2px #39FF9A}
+main,#app{animation:gdlIn .5s ease-out backwards}
+@keyframes gdlIn{from{opacity:0;translate:0 10px}}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem)!important;font-weight:800;color:#F5FFF9!important;line-height:1;text-shadow:0 0 45px rgba(0,200,120,.65)}
+.hero p{max-width:62ch;color:#B8D8C8}
+.hero .over{color:#65F5B5;font-weight:700}
+.idc,.idcard{border:2px solid #39FF9A!important;box-shadow:0 0 34px rgba(57,255,154,.35)!important;animation:gdlFlip .9s ease-out;background-image:linear-gradient(115deg,transparent 35%,rgba(101,245,181,.22) 50%,transparent 65%),linear-gradient(#103A2B,#0A2118)!important}
+.gdl-flip{animation:gdlTurn .9s ease-in-out!important}
+@keyframes gdlFlip{from{transform:perspective(1000px) rotateY(-90deg)}}
+@keyframes gdlTurn{to{transform:perspective(1000px) rotateY(360deg)}}
+@media(max-width:700px){.nav{max-height:75vh;overflow:auto}.hero h1{font-size:2.4rem!important}}
+@media(prefers-reduced-motion:reduce){body::before,#gdl-crystal-bg *,#gdl-crystal-bg::before,#gdl-crystal-bg::after,.idc,.idcard,main,#app{animation:none!important}}
